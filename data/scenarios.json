@@ -1,9 +1,11 @@
 {
-  "_readme": "Preset situations. When 'version' goes up, the app rewrites the presets in your scenarios folder (a changed copy is kept as <name>.json.bak). Unit ids are 'team:name' from units.json. 'requires_landing' keeps a task force out of play until it is marked landed.",
-  "version": 2,
+  "_readme": "Preset situations. When 'version' goes up, the app rewrites the presets in your scenarios folder (a changed copy is kept as <name>.json.bak). Unit ids are 'team:name' from units.json. 'requires_landing' keeps a task force out of play until it is marked landed. 'command_points' = {start: {blue, red}, grants: [{turn >= 2, blue, red}]} (granted when that turn begins). 'action_points' = {mode: off | per_tf | team, per_turn, optional}; optional means the players choose on/off when starting a game.",
+  "version": 3,
   "scenarios": [
     {"name": "Situation 1", "map": "", "preset": true,
      "initiative": {"start": 0, "blue_wins_at": 10, "red_wins_at": -10},
+     "command_points": {"start": {"blue": 6, "red": 6}, "grants": []},
+     "action_points": {"mode": "per_tf", "per_turn": 3, "optional": false},
      "task_forces": [
        {"name": "TF Miami", "team": "blue", "units": ["blue:1 Alpha", "blue:1:1 Bravo", "blue:1:1 Charlie"]},
        {"name": "TF SF", "team": "blue", "units": ["blue:1:1 Delta", "blue:Lima", "blue:DDG-56"]},
@@ -11,6 +13,8 @@
        {"name": "TF Shanghai", "team": "red", "units": ["red:3:1 Echo", "red:1 Lima", "red:T-55-102"]}]},
     {"name": "Situation 2", "map": "", "preset": true,
      "initiative": {"start": 0, "blue_wins_at": 10, "red_wins_at": -10},
+     "command_points": {"start": {"blue": 15, "red": 15}, "grants": [{"turn": 3, "blue": 8, "red": 8}, {"turn": 5, "blue": 8, "red": 8}]},
+     "action_points": {"mode": "team", "per_turn": 11, "optional": false},
      "task_forces": [
        {"name": "TF Chicago", "team": "blue", "units": ["blue:1:1 Charlie", "blue:1:2 Charlie", "blue:3:1 Charlie", "blue:1:1 Delta",
                                                          "blue:1:2 Delta", "blue:1 Alpha", "blue:2 Alpha", "blue:Lima"]},
@@ -21,11 +25,15 @@
                                                          "red:3 Charlie", "red:3:1 Echo", "red:3:2 Echo", "red:1 Lima", "red:2 Lima"]}]},
     {"name": "Situation 3", "map": "", "preset": true,
      "initiative": {"start": 0, "blue_wins_at": 10, "red_wins_at": -10},
+     "command_points": {"start": {"blue": 5, "red": 5}, "grants": [{"turn": 3, "blue": 5, "red": 5}, {"turn": 5, "blue": 5, "red": 5}]},
+     "action_points": {"mode": "per_tf", "per_turn": 3, "optional": false},
      "task_forces": [
        {"name": "TF Miami", "team": "blue", "units": ["blue:DDG-90", "blue:DDG-93", "blue:DDGX-104"]},
        {"name": "TF Guangzhou", "team": "red", "units": ["red:Sui-1", "red:Sui-2", "red:Shang II"]}]},
     {"name": "Situation 4", "map": "", "preset": true,
      "initiative": {"start": 0, "blue_wins_at": 10, "red_wins_at": -10},
+     "command_points": {"start": {"blue": 15, "red": 10}, "grants": [{"turn": 2, "blue": 5, "red": 9}, {"turn": 4, "blue": 5, "red": 9}]},
+     "action_points": {"mode": "per_tf", "per_turn": 3, "optional": false},
      "task_forces": [
        {"name": "TF Houston", "team": "blue", "units": ["blue:1:1 Charlie", "blue:1:2 Charlie", "blue:2:1 Charlie", "blue:2:2 Charlie",
                                                          "blue:1:1 Delta", "blue:1:2 Delta", "blue:Lima"]},
@@ -34,6 +42,8 @@
        {"name": "TF Shanghai", "team": "red", "units": ["red:T-76-202", "red:T-54-574", "red:T-52-173", "red:T-52-174", "red:T-55-102"]}]},
     {"name": "Situation 5", "map": "", "preset": true,
      "initiative": {"start": 0, "blue_wins_at": 10, "red_wins_at": -10},
+     "command_points": {"start": {"blue": 12, "red": 16}, "grants": [{"turn": 3, "blue": 10, "red": 8}, {"turn": 5, "blue": 10, "red": 8}]},
+     "action_points": {"mode": "team", "per_turn": 11, "optional": true},
      "task_forces": [
        {"name": "TF NY", "team": "blue", "units": ["blue:1:1 Charlie", "blue:1:2 Charlie", "blue:2:1 Charlie", "blue:2:2 Charlie",
                                                     "blue:1:1 Delta", "blue:1:2 Delta", "blue:Lima"]},
@@ -42,6 +52,8 @@
        {"name": "TF Tianjin", "team": "red", "units": ["red:T-76-202", "red:T-54-574", "red:T-52-173", "red:T-52-174", "red:T-55-102"]}]},
     {"name": "Situation 6", "map": "", "preset": true,
      "initiative": {"start": 0, "blue_wins_at": 10, "red_wins_at": -10},
+     "command_points": {"start": {"blue": 20, "red": 30}, "grants": [{"turn": 3, "blue": 8, "red": 10}, {"turn": 5, "blue": 8, "red": 10}]},
+     "action_points": {"mode": "per_tf", "per_turn": 3, "optional": false},
      "task_forces": [
        {"name": "TF Chicago", "team": "blue", "units": ["blue:1 Alpha", "blue:2 Alpha", "blue:1:1 Bravo", "blue:1:2 Bravo", "blue:1:1 Charlie",
                                                          "blue:1:2 Charlie", "blue:3:1 Charlie", "blue:1:1 Delta", "blue:1:2 Delta", "blue:Lima"]},

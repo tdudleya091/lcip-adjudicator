@@ -905,6 +905,65 @@
         "T-52-173",
         "T-52-174"
       ]
+    },
+    {
+      "id": "blue_sof",
+      "team": "blue",
+      "label": "Special operations (card)",
+      "category": "ground",
+      "hp": 1,
+      "fixed_return_fire": 2,
+      "supplies": [],
+      "weapons": [
+        {
+          "key": "close",
+          "kind": "close",
+          "label": "Ground assault",
+          "roll": 6,
+          "supply": null
+        }
+      ],
+      "units": [],
+      "notes": "Created by the MARSOC HALO and SEAL insertion cards."
+    },
+    {
+      "id": "red_sof",
+      "team": "red",
+      "label": "Special operations (card)",
+      "category": "ground",
+      "hp": 1,
+      "fixed_return_fire": 2,
+      "supplies": [],
+      "weapons": [
+        {
+          "key": "close",
+          "kind": "close",
+          "label": "Ground assault",
+          "roll": 5,
+          "supply": null
+        }
+      ],
+      "units": [],
+      "notes": "Created by the Red HALO card."
+    },
+    {
+      "id": "red_proxy",
+      "team": "red",
+      "label": "Proxy force (card)",
+      "category": "ground",
+      "hp": 1,
+      "supplies": [],
+      "weapons": [
+        {
+          "key": "close",
+          "kind": "close",
+          "label": "Close assault",
+          "roll": 3,
+          "supply": null
+        }
+      ],
+      "units": [],
+      "notes": "Created by the Proxy forces card."
     }
   ]
 }

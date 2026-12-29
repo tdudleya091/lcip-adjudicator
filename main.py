@@ -34,7 +34,8 @@ def main():
         print("pywebview is not installed; falling back to browser mode.", file=sys.stderr)
         return run_browser(api, args.port)
     index = resource_dir() / "web" / "index.html"
-    webview.create_window("LCIP Adjudicator", str(index), js_api=api, width=1400, height=900, min_size=(1000, 650))
+    from lcip import VERSION
+    webview.create_window(f"LCIP Adjudicator V{VERSION}", str(index), js_api=api, width=1400, height=900, min_size=(1000, 650))
     webview.start()
 
 

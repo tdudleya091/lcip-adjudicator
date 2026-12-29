@@ -1,0 +1,642 @@
+# V0.91 requirements (verbatim from the user's notes)
+
+- [ ] changes to make (note: use multiple agents to implement this version with the software engineering and project management agents working on this in sequence, do not commit this to the public version until the end of the week only if i approve. I want the test to test all possible combinations of cards  and all ): V0.91
+	- [ ] introduction of the masking of shots in combat system
+		- [ ] have player 1 give all shots out at given targets in both close combat and long range strike without knowledge of what units have what supply in the UX 
+		- [ ] player 2 is  to have the ability to choose which units will intercept and fight back with what supply after being told the incoming amount excluding what is hitting and what is missing. 
+		- [ ] shot exchanges are to commence like before and only are to be displayed afterwards. 
+	- [ ] introduction of turn system
+		- [ ] every time all task forces complete one iteration of play it is called a turn instead of a round 
+		- [ ] in certain scenarios there will be a resupply of points for buying cards
+	- [ ] Introduction of tactical network systems 
+		- [ ] each team starts each game with 0  on each  system.
+		- [ ] if num_cubes<=1:
+			- [ ] no impact
+		- [ ] elif num_cubes=2 or 3:
+			- [ ] reduce intercept  and lrs roll values teamwide by 4
+		- [ ] elif num cubes >=4:  
+			- [ ] reduce intercept and lrs roll values teamwide by 7
+	- [ ] introduction of action points:
+		- [ ] each taskforce can have have amount of actions dictated by the scenario with each firing or movement or activation  of a card being an action point.  (usage of the )
+		- [ ] action points per team per scenario 
+			- [ ] scenario 1: 3 per turn per task force
+			- [ ] scenario 2: 11 action points per team,for example if one task force uses 1, another uses 5 and another uses 5 it is good. it just needs to be that each team is limited to 11 action points per turn 
+			- [ ] scenario 3: 3 per turn per task force 
+			- [ ] scenario 4: 3 per turn per task force 
+			- [ ] scenario 5: same as scenario 2
+			- [ ] scenario 6: same as scenario 3 
+	- [ ] introduction of new points system for buying new cards: 
+		- [ ] each team starts off each scenario with a different amount to buy new cards and regenerates a different amount of command points to buy new cards later on in the game
+		- [ ] command points per situation
+			- [ ] situation 1: 6 per team at start,  no replenishment of points 
+			- [ ] situation 2: 15 per team at start, resupplies 8 at the beginning of turns 3 and 5.
+			- [ ] situation 3: 5 per team at start, resupplies 5 at the beginning of turns 3 and 5
+			- [ ] situation 4: 15 for blue team and 10 for red team at start, resupplies blue team 5  and red team 9 at beginning of turns 2 and 4. 
+			- [ ] situation 5: If a player wants to have action points for this game, 11 points at start per team and no resupply. 
+			- [ ] situation 6: 20 for blue and 30 for red at start, blue gains 8 and red gains 10 at turns 3 and 5. 
+		- [ ] types of cards:
+			- [ ] persistent: these keep on teh board unless they are taken off teh board either by them being removed with the unit they're being attached to at the beginning of the game or destroyed in other way.
+			- [ ]  temporary: one use only. 
+			- [ ] display in a way similar to the way that units are displayed on the screen. 
+			- [ ] all cards are one HP unless specified otherwise
+			- [ ] nullify=card not usable anymore 
+	- [ ]  blue cards
+		- [ ] purple category cards below
+		- [ ] THAAD:
+			- [ ] cost: 5 command points
+			- [ ] attach it to one Air defense unit 
+			- [ ] increase said air defense unit hp by 1 
+			- [ ] supply of 4 air defense rolls at intercept between 1 and 14
+		- [ ] PATRIOT: 
+			- [ ] cost: 4 command points 
+			- [ ] attach to one air defense unit
+			- [ ] increase said air defense unit hp by 1 
+			- [ ] supply of 4 air defense/ballistic missile defense (acting like air defense, so interpret in the same way) with air defense rolls being between 1 and 14 while ballistic missile defense  rolls have the roll between 1 and 12. 
+		- [ ] GATOR Radar:
+			- [ ] cost: 1 command point 
+			- [ ] attach to an air defense unit, increase all air defense unit roll values by 4 this turn when used by a unit.
+			- [ ] persistent
+		- [ ] red category cards below 
+		- [ ] PRSM:
+			- [ ] cost: 1 command point
+			- [ ] attach to rocket unit
+			- [ ] supply of 6 LRS rolls 
+			- [ ] lrs roll value: 1 to 14
+		- [ ] Maritime strike tomahawk 
+			- [ ] cost: 2 command points 
+			- [ ] attach to ground unit, increases unit hp by 2 
+			- [ ] supply of 4 LRS rolls 
+			- [ ] LRS roll value: 1 to 13
+		- [ ] Long-range Hypersonic weapon 
+			- [ ] cost: 5 command points 
+			- [ ] 4 LRS rolls simultaneously 
+			- [ ] roll value of 1-16
+			- [ ] red BMD intercept value reduced by 8. 
+			- [ ] remove from table after use. 
+		- [ ] Hypersonic glide vehicle 
+			- [ ] cost: 5 command points 
+			- [ ] 4 LRS rolls simultaneously 
+			- [ ] roll value: 1-17 
+			- [ ] red BMD intercept value reduced by 8. 
+			- [ ] remove from table after use. 
+		- [ ] Glide phase interceptor 
+			- [ ] cost: 5 command points 
+			- [ ] on a naval unit with aegis rolls, make it so that bmd intercept penalty imposed by hypersonic LRS cards.
+		- [ ] UUV attack: unmanned
+			- [ ] cost: 4 command points 
+			- [ ] on a naval unit once per turn roll 2 dice to torpedo attack up to 2 enemy naval units succeeding on 1-12. 
+			- [ ] to detect, roll for asw w asw roll requiring 1-12. 
+		- [ ] UGV 
+			- [ ] cost: 1 command point 
+			- [ ] attach to ground unit, increases ground unit HP by 2 and permanantly increases close assault roll by 5
+		- [ ] anti tank missile
+			- [ ] cost: 1 command unit 
+			- [ ] attach to ground unit, increases ground assault roll by 6
+		- [ ] F22 escorts: 
+			- [ ] cost: 4 command points 
+			- [ ] persistent card 
+			- [ ] once per turn
+				- [ ] roll 
+				- [ ] if roll>=12:
+					- [ ] choose
+						- [ ] a) nullify 1 enemy aviation JCC but not UAS
+						- [ ] b) roll 4 dice to intercept LRS with enemy fighter nullification needing to occur after they roll a 8 or less 
+				- [ ] else: 
+					- [ ] this fails 
+			- [ ] fighter card 
+		- [ ] Combat air patrols: 
+			- [ ] cost: 4 command points 
+			- [ ] persistent card
+			- [ ] fighter card
+			- [ ] starting HP=2
+				- [ ] HP gets reduced if detected and intercepted by 1. 
+			- [ ] once per turn: 
+				- [ ] roll
+				- [ ] if roll>=13: 
+					- [ ] choose btwn:
+						- [ ] nullify up to 2 enemy aviation JCCs that are not drones 
+						- [ ] reduce all enemy attack roll values against 1 aviation JCC by 8
+						- [ ] roll to reveal all  units in 1 naval hex and then roll 2 dice to attack
+							- [ ] lrs succeds if roll is<=13
+						- [ ] enemy fighter nullify and air defense intercept must roll up to 6 to detect and then roll <=13 to intercept once. 
+		- [ ] Airborne Early Warning and control 
+			- [ ] cost: 4 command points 
+			- [ ] once per turn add 3 to all friendly fighter  nullify and intercept values. enemy fighter nullify must roll 1-10 to detect. 
+		- [ ] B1-B Lancer 
+			- [ ] cost: 4 command points
+			- [ ] 6 rolls
+			- [ ] LRS roll value: up to 15
+			- [ ] fighter nullify must roll up to 8 to detect. 
+		- [ ] Stealth Helo
+			- [ ] cost: 3 command points
+			- [ ] usable only if a FARP is on the map. 
+			- [ ] once per turn roll twice 
+			- [ ] LRS value up to 11
+			- [ ] enemy fighter nullify and air defense must first roll up to 13 to detect
+		- [ ] B-2 bomber 
+			- [ ] cost: 4 command points 
+			- [ ] 4 LRS rolls 
+			- [ ] LRS value up to 15
+			- [ ] fighter nullify must roll up to 4 to detect 
+		- [ ] B-52 bomber 
+			- [ ] cost: 4 command points
+			- [ ] 4 lrs rolls 
+			- [ ] lrs value up to 15
+			- [ ] fighter nullify up to 9 to detect
+		- [ ] NGAD: unmanned
+			- [ ] cost: 4 command points
+			- [ ] 4 rolls 
+			- [ ] if roll<=14:
+				- [ ] nullify an enemy JCC 
+				- [ ] enemy fighter nullify must first roll up to 4 to detect. 
+				- [ ] if nullified by unmanned hacking, target card must reduce required roll by 7 
+		- [ ] Submarine strike:
+			- [ ] cost: 5 command points
+			- [ ] next action stage
+				- [ ] roll 5 dice to attack naval units 
+				- [ ] LRS value up to 15
+		- [ ] naval swarm
+			- [ ] cost: 2 command points 
+			- [ ] supply: 2 
+			- [ ] for each LRS attempt
+				- [ ] reduce supply by 1 
+				- [ ] roll 4  LRS dice
+				- [ ] LRS roll up to 8
+			- [ ] targets only naval units 
+		- [ ] unmanned helo 
+			- [ ] cost: 1 command point 
+			- [ ] roll 1 dice, if roll<=12:
+				- [ ] roll 2 dice to attack the hex 
+				- [ ] LRS roll<=8
+		- [ ] maritime mines
+			- [ ] cost: 3 command points
+			- [ ] if one of the mines is triggered, roll a dice. 
+				- [ ] if roll <=10:
+					- [ ] reduce hp by 1
+		- [ ] deep strikes 
+			- [ ] cost: 3
+			- [ ] enemy fighter roll 
+				- [ ] if nullify<=6:
+					- [ ] intercept roll
+			- [ ] 4 LRS rolls 
+				- [ ] if roll<=13:
+					- [ ] hit on one thing 
+		- [ ] Valkyrie: unmanned
+			- [ ] cost: 2 command points
+			- [ ] once per turn, choose 1: 
+				- [ ] 1) pair w friendly fighter cards to add 4 to LRS values 
+				- [ ] 2)figther nullify 1 aviation jcc
+					- [ ] succeeds on a roll <=10,
+					- [ ] enemy fighter must roll to detect before this, if <=9, it is detected. 
+		- [ ] torpedo attack
+			- [ ] cost: 4 command points
+			- [ ] it is effectively 2 torpedo attacks from a submarine. see submarine torpedo attack rules.  
+			- [ ] one time use only 
+		- [ ] Close Air support
+			- [ ] cost: 2 command points
+			- [ ] enemy fighter nullify must roll 1-6 to detect adn then must roll to intercept 
+			- [ ] roll 2 dice to attack any land hex
+				- [ ] LRS value: up to 14
+		- [ ] ANGLICO 
+			- [ ] cost: 4 command points
+			- [ ] attach to a ground unit and increase host unit hp by 1
+			- [ ] once per turn increase LRS roll  values against one unit by 3
+		- [ ] Joint Fires
+			- [ ] cost: 3 command points 
+			- [ ] add 3 action points for this turn only using cards or using actions from other task forces
+		- [ ] scatterable mines
+			- [ ] cost: 2 command points 
+			- [ ] see sea mines but decrease mine max roll by 1
+		- [ ] blue catagory cards below
+		- [ ] EA-18 Growler 
+			- [ ] cost: 1 command point 
+			- [ ] persistent
+			- [ ] roll 1 dice
+				- [ ] if roll<=14:
+					- [ ] when enemy units target friendly JCC reduce all enemy LRS or nullify values against friendly cars by 9. 
+				- [ ] enemy nullify roll must roll <=9 to detect before rolling to nullify. 
+		- [ ] Coordinated Degredation
+			- [ ] cost: 5 command points 
+			- [ ] roll 1 dice
+				- [ ] if roll<=2:
+					- [ ] add 4 to enemy tactical network
+				- [ ] elif roll<=7
+					- [ ] add 3 to enemy tactical network
+				- [ ] elif roll<=11:
+					- [ ] add 2 to enemy network 
+				- [ ] else:
+					- [ ] add 0 to enemy network
+		- [ ] unmanned hacking
+			- [ ] cost: 3 command points 
+			- [ ] roll 4 dice
+				- [ ] if roll<=13:
+					- [ ] nullify 1 enemy drone jcc
+			- [ ] count number of rolls and give player ability to choose to nullify enemy drone JCCs 
+		- [ ] Special forces group: advisors 
+			- [ ] cost: 4 command points
+			- [ ] roll 1 dice 
+				- [ ] if roll<=4:
+					- [ ] add 2 to the US influence meter
+				- [ ] elif roll<=10:
+					- [ ] add 1 to US influence meter
+				- [ ] elif roll<=14:
+					- [ ] add 0 to influence meter 
+				- [ ] elif roll<=18:
+					- [ ] subtract 1 from influence meter
+				- [ ] elif roll<=20:
+					- [ ] subtract 3 from influence meter
+		- [ ] tactical cyber attack 
+			- [ ] cost: 3 command points 
+			- [ ] roll 1 dice 
+			- [ ] if roll<=12: 
+				- [ ] give player option to reveal one hex's units and if it has an air defense unit do not allow it to intercept. (display that on the screen)
+		- [ ] psyop: 
+			- [ ] cost: 3 command points
+			- [ ] same effect as special forces group: advisors
+		- [ ] public affairs officer
+			- [ ] cost: 2 command points
+			- [ ] roll 1 dice 
+				- [ ] if roll<=2
+					- [ ] add 2 to influence meter
+				- [ ] elif roll<=8
+					- [ ] add 1 to influence meter
+				- [ ] elif roll <=14:
+					- [ ] add 0 to influence meter
+				- [ ] elif roll <=18
+					- [ ] subtract 1 from influence meter
+				- [ ] elif roll<=20:
+					- [ ] subtract 3 from influence meter
+		- [ ] civil affairs group
+			- [ ] cost: 2 command points 
+			- [ ] same effects as public affairs officer
+		- [ ] special forces assistance brigade 
+			- [ ] cost: 4 command points 
+			- [ ] roll 1 dice
+				- [ ] if roll<=5:
+					- [ ] add 3 to influence meter\
+				- [ ] elif roll<=11:
+					- [ ] add 2 to influence meter
+				- [ ] elif roll<=15:
+					- [ ] add 0 to influence meter
+				- [ ] elif roll<=18:
+					- [ ] subtract 2 from influence meter
+				- [ ] elif roll<=20:
+					- [ ] subtract 4 from influence meter
+		- [ ] cyber exploit 
+			- [ ] cost: 5 command points 
+			- [ ] roll 1 dice
+				- [ ] if roll<=14: 
+					- [ ] all successful rolls for friendly cyber cards are increased by 4 this turn.
+			- [ ] temporary, remove after use
+		- [ ] signal management 
+			- [ ] cost: 2 command points
+			- [ ] once per turn when opponent attempts to reveal a friendly unit using cards, roll a dice and if your team rolls higher you keep the targeted units concealed. 
+			- [ ] 1 roll for red team 
+			- [ ] 1 roll for blue team
+		- [ ] MEF information group
+			- [ ] cost: 4 command points 
+			- [ ] once per turn roll 1 dice 
+				- [ ] if roll<=12:
+					- [ ] choose btwn the following options
+						- [ ] nullify enemy tactical cyber or ems jcc 
+						- [ ] add 1 to enemy tactical network
+						- [ ] remove 2 from your tactical network
+			- [ ] nullify only works for this turn
+		- [ ] False death notifications
+			- [ ] cost: 4 command points 
+			- [ ] once per turn roll 1 dice
+				- [ ] if roll<=6:
+					- [ ] add 3 to influence meter
+				- [ ] elif roll<=12:
+					- [ ] add 2 to influence meter 
+				- [ ] elif roll<=15:
+					- [ ] add 0 to influence meter
+				- [ ] elif roll<=18:
+					- [ ] subtract 1 from influence meter
+				- [ ] elif roll<=20:
+					- [ ] subtract 4 from influence meter
+		- [ ] attacking AI 
+			- [ ] cost: 4 command points 
+			- [ ] roll 1 dice 
+				- [ ] if roll <=12:
+					- [ ] nullify 1 AI enabled opposing card or add 3 to enemy network
+		- [ ] influence operations
+			- [ ] cost: 5 command points
+			- [ ] roll 1 dice 
+				- [ ] if roll<=3
+					- [ ] add 3 to influence meter
+				- [ ] elif roll <=9 
+					- [ ] add 2 to influence meter
+				- [ ] elif roll<=12
+					- [ ] add 0 to influence meter
+				- [ ] elif roll<=16:
+					- [ ] subtract 1 from influence meter
+				- [ ] elif roll<=20:
+					- [ ] subtract 4 from influence meter
+		- [ ] humanitarian operations
+			- [ ] cost: 4 command points
+			- [ ] roll 1 dice 
+				- [ ] if roll<=3:
+					- [ ] add 3 to influence meter
+				- [ ] elif roll<=12:
+					- [ ] add 2 to influence meter
+				- [ ] elif roll<=17:
+					- [ ] add 0 to influence meter
+				- [ ] elif roll<=20:
+					- [ ] subtract 1 from influence meter
+		- [ ] combat camera 
+			- [ ] cost: 3 command points 
+			- [ ] roll 1 dice
+				- [ ] if roll<=4:
+					- [ ] add 4 to influence meter
+				- [ ] elif roll<=14:
+					- [ ] add 2 to influence meter
+				- [ ] elif roll<=17:
+					- [ ] add 0 to influence meter
+				- [ ] elif roll<=19:
+					- [ ] subtract 1 from influence meter
+				- [ ] elif roll<=20:
+					- [ ] subtract 4 from influence meter
+		- [ ] self healing network 
+			- [ ] cost: 4 command points 
+			- [ ] ai 
+			- [ ] once per turn,  roll 1 dice
+				- [ ] if roll<=12:
+					- [ ] when enemy tries to add cubes to tactical network, nullify 1 attempt to add to tactical network
+		- [ ] signal intelligence 
+			- [ ] cost: 3 command points 
+			- [ ] ems 
+			- [ ] roll 1 dice
+				- [ ] if roll<=11:
+					- [ ] all revealed enemy units cannot conceal this turn. 
+		- [ ] coordinated deception
+			- [ ] cost: 1 command points
+			- [ ] roll 1 dice 
+				- [ ] if roll<=15:
+					- [ ] allow blue team to conceal 3 ground unit stacks, print (conceal 3 blue unit stacks)
+		- [ ] cut the link
+			- [ ] cost: 4 command points
+			- [ ] roll 1 dice 
+				- [ ] if roll<=12:
+					- [ ] randomly select 1 card from opponent that is not attached to units and discard it from their hand
+		- [ ] blindspot
+			- [ ] cost: 4 command points 
+			- [ ] roll 1 dice
+				- [ ] if roll<=16:
+					- [ ] nullify enemy space sattelites jcc
+		- [ ] open source intel
+			- [ ] cost: 1 command point 
+			- [ ] roll 5 dice
+				- [ ] for every roll<=6:
+					- [ ] print(reveal 1 enemy unit anywhere on the map)
+		- [ ] GPS spoofing 
+			- [ ] cost: 3 command points 
+			- [ ] tactical cyber
+			- [ ] ask user to select 2 units to target  
+			- [ ] roll 1 dice
+				- [ ] if roll<=11:
+					- [ ] print(choose to either immobilize 2 selected units or reduce LRS roll values by 7 )
+					- [ ] if chooses to reduce lrs roll values by 7, reduces lrs roll values for this turn by 7
+		- [ ] EMS defense 
+			- [ ] cost: 3 command points
+			- [ ] ems 
+			- [ ] roll 1 dice
+				- [ ] if roll<=12
+					- [ ] ask user to either: 1) nullify any ems jamming or 2) remove 2 cubes from friendly cyber network 
+		- [ ] attack on C2 
+			- [ ] cost: 3 command points
+			- [ ] tactical cyber
+			- [ ] roll 1 dice
+				- [ ] if roll<=11: 
+					- [ ] give the player the option to choose to either nullify 1 enemy card not attached to a unit this turn  or reveal any 2 randomly selected cards not attached to a unit 
+		- [ ] tactical cyber defense 
+			- [ ] cost: 2 command points
+			- [ ] tactical cyber
+			- [ ] roll 1 dice 
+				- [ ] if roll<=10:
+					- [ ] give the player teh option to either nullify any enemy cyber card or remove 2 from tactical network 
+		- [ ] defensive cyber 
+			- [ ] cost: 5 command points 
+			- [ ] strategic cyber
+			- [ ] roll 1 dice 
+				- [ ] if roll<=12:
+					- [ ] gives the player the option  to either nullify 1 enemy strategic cyber attack or remove 4 from tactical network
+			- [ ] remove from game after use
+		- [ ] offensive cyber 
+			- [ ] cost: 5 command points and 2 action points to use 
+			- [ ] strategic cyber
+			- [ ] roll 1 dice
+				- [ ] if roll<=13:
+					- [ ] enemy players cannot play any cards this turn except those attached to units 
+			- [ ] remove from game after use
+		- [ ] electro magnetic spectrum
+			- [ ] cost: 2 command points 
+			- [ ] tactical ems 
+			- [ ] roll 1 dice 
+				- [ ] if roll<=14:
+					- [ ] enemy player on this turn loses 2 AP, asks player to select which task force to lose 2 AP  or each enemy task force loses 1 AP next turn
+		- [ ] green category cards from here
+		- [ ] MARSOC HALO
+			- [ ] cost: 3 command points 
+			- [ ] acts like a ground infantry unit with only ground assault
+			- [ ] 1 HP
+			- [ ] ground assault roll values: 1-6 hit
+			- [ ] unlimited ground assault values but rolls 2 times per time attacked
+		- [ ] Combat engineers
+			- [ ] cost: 2 command points
+			- [ ] attach to a ground unit
+			- [ ] roll 2 dice to clear mines 
+				- [ ] if roll<=9:
+					- [ ] print (remove 1 mine)
+				- [ ] else: 
+					- [ ] host unit loses 1 hp
+		- [ ] SEAL insertion:
+			- [ ] cost: 4 command points 
+			- [ ] acts like MARSOC HALO
+		- [ ] Unmanned boats
+			- [ ] cost: 2 command points 
+			- [ ] attach to naval unit
+			- [ ] LRS supply: 6 
+			- [ ] LRS rolls succeed at <=8:
+		- [ ] Expeditionary logistics
+			- [ ] cost: 4 command points
+			- [ ] increase logistics supply of friendly logistics by 10
+			- [ ] can be targeted by LRS  before supply is provided
+			- [ ] single use only
+		- [ ] Heavy lift
+			- [ ] cost: 3 command points
+			- [ ] nullify by fighter detection roll<=15:
+			- [ ] provides 4 supply to any nearby units, persistent
+		- [ ] UUV defense
+			- [ ] cost: 3 command points
+			- [ ] once per turn roll 1 dice
+			- [ ] if roll<=15: 
+				- [ ] nullify 1 enemy UUV card
+		- [ ] Logistics resiliency
+			- [ ] cost: 5 command points 
+			- [ ] once per turn add 3 resupply to one logistics unit, can be used to nullify any card attack on logistics cards but must roll <=12 w it being discarded afterwards
+		- [ ] Raider Sabotage 
+			- [ ] cost: 2 command point s
+			- [ ] roll 1 dice
+				- [ ] if roll<=14:
+					- [ ] subtract 3 resupply from one unit if it is a logistics unit.
+		- [ ] mine clearing: unmanned
+			- [ ] cost: 3 command points 
+			- [ ] roll 2 dice
+				- [ ] for every roll<=10:
+					- [ ] nullify 1 enemy naval mine 
+		- [ ] Host nation logistics 
+			- [ ] cost: 4 command points 
+			- [ ] add 2 resupply points each to 5 units, player can choose where the resupply goes to and what units are resupplied
+		- [ ] Logistics unmanned
+			- [ ] cost: 2 command points
+			- [ ] attach to a supply unit 
+			- [ ] supply 2 units from the host unit's supply. 
+		- [ ] Riverine Squadron 
+			- [ ] cost: 2 command points
+			- [ ] roll 1 dice
+				- [ ] if roll<=12:
+					- [ ] nullify maritime militia
+					- [ ] or 
+					- [ ] add 1 to teh influence meter 
+		- [ ] Active Denial System
+			- [ ] Cost: 2 command points 
+			- [ ] attach to a ground unit 
+			- [ ] roll 1 dice 
+				- [ ] if roll<=13: 
+					- [ ] enemy units in the same hex as teh host cannot conduct any core actions 
+		- [ ] Seaplane 
+			- [ ] Cost: 3 command  points 
+			- [ ] once per turn 
+				- [ ] provide 2 resupply points to a select unit 
+			- [ ] enemy fighter intercept must roll <=16 to detect
+		- [ ] Yellow cards 
+		- [ ] Space Satellites 
+			- [ ] cost: 5 command points 
+			- [ ] once per turn provide option to do the roll to detect enemy units 
+			- [ ] provide option to enemy ada for intercept, 
+				- [ ] roll 
+				- [ ] if roll<=5: 
+					- [ ] roll to intercept 
+						- [ ] if roll <=intercept 
+							- [ ] intercept_count+=1
+			- [ ] roll 1 dice
+			- [ ] if roll<=13:
+				- [ ] print("Reveal all hjidden enemy units in a 2x2 hex area or reveal 2 enemy ships")
+		- [ ] JSTARS E-8C
+			- [ ] cost:5 command points
+			- [ ] once per turn 
+				- [ ] if red team wants to intercept, roll for detection 
+					- [ ] detection roll must be under 10 to detect and then if it succeeds the fighter rolls to intercept 
+				- [ ] roll 1 dicce 
+				- [ ] if roll<=13:
+					- [ ] print("reveal up to 3 adjacent hexes on the map")
+		- [ ] MUX: Unmanned 
+			- [ ] cost: 2 command points 
+			- [ ] once per turn 
+				- [ ] fighter nullification roll: <=16 to detect and then roll to intercept 
+				- [ ] roll 1 dice
+					- [ ] if roll<=15:
+						- [ ] take one of 2 options 
+						- [ ] 1)reveal all units in any 2 hexes on teh map and +4 LRS roll value against those units 
+							- [ ] asks person to select the units 
+						- [ ] 2) add 1 cube to enemy tactical network 
+		- [ ] AI enabled targeting 
+			- [ ] cost: 3 command points 
+			- [ ] once per turn 
+				- [ ] roll 1 dice 
+				- [ ] if roll<=12:" 
+					- [ ] print(ignore all mildec effects in any 2 hexes. does not affect any intercepts. )
+		- [ ] V-BAT
+			- [ ] cost: 1 command point 
+		- [ ] Quadcopter drone 
+			- [ ] cost: 1 command point 
+			- [ ] attach to ground unit 
+			- [ ] once per turn target 1 hex on the map and add 4 to LRS roll
+				- [ ] have person select units for this
+		- [ ] Multi Domain Task force
+			- [ ] cost: 5 command point 
+			- [ ] if tactical network has <=1 cube:
+				- [ ] enemy cyber or ems defense only nullify this card for one turn if they use it
+				- [ ] roll 
+				- [ ] if roll<=13:
+					- [ ] increase LRS or intercept roll values by 4 
+		- [ ] U-2: Recon
+			- [ ] cost: 4 command points 
+			- [ ] if used 
+				- [ ] give red team opportunity to roll 1 dice, 
+					- [ ] if roll<=9: 
+						- [ ] it is detected and can be nullified permanantly  if
+							- [ ] they roll <=fighter nullify roll
+					- [ ] elif roll<=9 and nullify roll>fighter nullify roll or roll>9:
+						- [ ] print("reveal a 3x3 square on the map")
+		- [ ] Helo ASW
+			- [ ] cost: 1 command point 
+			- [ ] use on a DDG or DDGX
+			- [ ] while  used 
+				- [ ] print("deploy 2 cubes in 2 adjacnet hexes w.in 5 hexes of the host")
+				- [ ] at the beginning of each turn 
+					- [ ] roll 1 dice to detect 
+						- [ ] if roll<=15: 
+							- [ ] submarine is detected 
+		- [ ] Network resiliency 
+			- [ ] cost: 4 command points 
+			- [ ] while used
+				- [ ] roll 1 dice 
+				- [ ] if roll<=11:
+					- [ ] choose 1 option
+						- [ ] if option 1
+							- [ ] nullify 1 enemy attack on an action point 
+						- [ ] elif option 2
+							- [ ] friendly task force gets 3 more aps 
+						- [ ] elif option 3
+							- [ ] remove 2  from the tactical network
+		- [ ] Behind  Enemy lines 
+			- [ ] cost: 2 command point s
+			- [ ] while used 
+				- [ ] roll 1 dice 
+				- [ ] if roll<=14:
+					- [ ] print("reveal all hidden units in any land hex and increase LRS attacks against this hex in one turn")
+					- [ ] select n numbers of units that are targeted and make any LRS roll value increase max roll value against go up by 2 this turn only 
+		- [ ] Ground sensors
+			- [ ] cost: 2 command points
+			- [ ] print("deploy a blue ISR marker on any land hex occupied by your units. any time enemy units enter this hex, roll a dice.")
+			- [ ] ask if a unit is on the tile via a checkbox 
+				- [ ] if unit is on the marker 
+					- [ ] roll 1 dice
+						- [ ] if roll<=10:
+							- [ ] print("unit is revealed")
+		- [ ] High altitude balloons 
+			- [ ] cost: 3 command points 
+			- [ ] once per turn, choose 1 and roll a dice
+				- [ ] enemy can choose to intercept using ADA
+				- [ ] if roll<=14:
+					- [ ] if option 1
+						- [ ] print("reveal enemy units in 2 adjacent hexes")
+					- [ ] elif option  2
+						- [ ] print("remove a cube from tactical network")
+		- [ ] Military intelligence
+			- [ ] cost: 1 command point
+			- [ ] roll 1 dice 
+				- [ ] if roll<=14:
+					- [ ] print("temporarily reveal 5 opposing enemy units. after seeing enemy unit's faces conceal them again.")
+		- [ ] unmanned underwater ISR 
+			- [ ] cost: 1 command point 
+			- [ ] attach to a naval unit
+			- [ ] once per turn, roll 1 dice
+				- [ ] if roll<=15: 
+					- [ ] print("Reveal all hidden units in a naval hex w.in 10 hexes of a host unit")
+		- [ ] P-8A surveillance
+			- [ ] cost: 3 command points 
+			- [ ] once per turn, choose 1 and roll a dice
+				- [ ] if option 1 and  roll<=14:
+					- [ ] print("reveal up to 4 naval units on the map or in a naval zone")
+				- [ ] elif option 2 and roll<=11:
+					- [ ] print("revaeal enemy units on 3 adjancent land hexes")
+				- [ ] elif option 3 
+					- [ ] roll up to 4 naval hexes and roll to detect for eachj 
+						- [ ] if detect=true
+							- [ ] roll 1 dice per detect
+								- [ ] if roll<=13:
+									- [ ] submarine targeted is destroyed
+	- [ ] 
